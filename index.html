@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Evaluator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">Password <span>Checker</span></div>
+        <div class="nav-container">
+            <div class="nav-item active" id="navAuditor" onclick="switchView('auditorView', this)">Checker</div>
+            <div class="nav-item" id="navSpecs" onclick="switchView('specsView', this)">Hardware Specs</div>
+        </div>
+        
+        <div class="theme-switch-container">
+            <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Display Mode">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="auditorView" class="view-section active">
+            <h1>How long would it take to crack this password?</h1>
+            <div class="subtitle">Type a password below. Everything runs locally in your browser , nothing is stored 
+                in my system
+            </div>
+            
+            <div class="glass-panel">
+                <div class="input-wrapper">
+                    <input type="password" id="passwordInput" class="input-field" placeholder="Enter production access credential to profile..." autocomplete="off">
+                    <button type="button" id="togglePasswordBtn" class="toggle-password-btn">Show</button>
+                </div>
+                
+                <div class="strength-label-row">
+                    <span id="strengthLabel" class="strength-text" style="color: var(--text-secondary);">Awaiting Input</span>
+                </div>
+
+                <div class="strength-bar-container">
+                    <div id="strengthBar" class="strength-bar"></div>
+                </div>
+
+                <div id="breachAlert" class="alert-box alert-danger"></div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Calculated Shannon Entropy</div>
+                    <div id="entropyVal" class="metric-value">0.00 Bits</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Enterprise Rig Crack Time (8x 4090)</div>
+                    <div id="crackTimeVal" class="metric-value">0.00 seconds</div>
+                </div>
+            </div>
+
+            <div class="features-split-grid">
+                <div class="glass-panel" style="margin-bottom: 0;">
+                    <div class="panel-title">Requirement Checklist</div>
+                    <ul id="checklistContainer" class="checklist-items">
+                        <li id="checkLength" class="failed">✖ At least 8 characters</li>
+                        <li id="checkUpper" class="failed">✖ Uppercase letter</li>
+                        <li id="checkLower" class="failed">✖ Lowercase letter</li>
+                        <li id="checkNumber" class="failed">✖ Number</li>
+                        <li id="checkSpecial" class="failed">✖ Special character</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel" style="margin-bottom: 0;">
+                    <div class="panel-title">Improvement Suggestions</div>
+                    <ul id="suggestionsContainer" class="suggestions-items">
+                        <li>Enter a password to see suggestions.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <div class="panel-title">Security Analysis</div>
+                <table class="analysis-table">
+                    <thead>
+                        <tr>
+                            <th>Check</th>
+                            <th>Result</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analysisMatrixBody">
+                        <tr>
+                            <td colspan="3" style="color: var(--text-secondary); text-align: center; padding: 2rem 0;">
+                                Awaiting data input payload execution...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 2rem; text-align: right;">
+                    <button class="btn" id="exportBtn" disabled>Export Security Report</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="specsView" class="view-section">
+            <h1>Hardware Setup</h1>
+            <div class="glass-panel">
+                <div class="panel-title">Testing Hardware Parameters</div>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem;">
+                    This section shows how fast different computer hardware set ups can check passwords to test how safe your password is.
+                </p>
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Computer Setup Name</th>
+                            <th>Guessing Speed (per second)</th>
+                            <th>Usage Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1x Standard Graphic Card (RTX 4090)</td>
+                            <td id="specSpeedSingle" class="highlight-yellow">Awaiting initialization...</td>
+                            <td>A normal gaming or work desktop computer computer</td>
+                        </tr>
+                        <tr>
+                            <td>8x Premium Enterprise Cluster Rig</td>
+                            <td id="specSpeedCluster" class="highlight-yellow" style="color: #ff858b;">Awaiting initialization...</td>
+                            <td>Advanced hacking computer system set up to target companies</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
